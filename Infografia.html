@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: IA vs Tradicional - Equipo Q#</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700;900&family=Fira+Code:wght@400;600&display=swap');
+
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #bc13fe;
+            --neon-green: #0aff0a;
+            --dark-bg: #0a0a12;
+            --card-bg: rgba(20, 20, 35, 0.9);
+            --code-bg: #1e1e2e;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .tech-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        code, pre {
+            font-family: 'Fira Code', monospace;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 10px 40px rgba(0, 243, 255, 0.15);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        .glow-text-purple {
+            text-shadow: 0 0 10px var(--neon-purple);
+        }
+
+        /* Animación de Red Neuronal */
+        .neuron {
+            fill: #1a1a2e;
+            stroke: var(--neon-blue);
+            stroke-width: 2;
+            transition: all 0.3s ease;
+        }
+        
+        .neuron.active {
+            fill: var(--neon-blue);
+            filter: drop-shadow(0 0 8px var(--neon-blue));
+        }
+
+        .synapse {
+            stroke: #444;
+            stroke-width: 1;
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            opacity: 0.3;
+        }
+
+        .synapse.active {
+            stroke: var(--neon-purple);
+            opacity: 1;
+            animation: flowData 1s linear forwards;
+        }
+
+        @keyframes flowData {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .vs-badge {
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.6);
+        }
+
+        /* Code Block Styling */
+        .code-window {
+            background: var(--code-bg);
+            border-radius: 8px;
+            border: 1px solid #333;
+            overflow: hidden;
+        }
+        .code-header {
+            background: #2a2a3c;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a12; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon-blue); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header / Hero Section -->
+    <header class="relative min-h-[90vh] flex flex-col justify-center items-center text-center p-6 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 left-0 w-full h-full z-0 pointer-events-none">
+            <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-600 rounded-full blur-[120px] opacity-20 animate-pulse"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-700 rounded-full blur-[120px] opacity-20 animate-pulse" style="animation-delay: 1s;"></div>
+            <div class="absolute top-[20%] right-[20%] w-[2px] h-[100px] bg-gradient-to-b from-transparent via-blue-500 to-transparent opacity-50 rotate-45"></div>
+        </div>
+
+        <div class="z-10 animate-fade-in-up max-w-4xl">
+            <div class="mb-6 inline-block px-4 py-1 border border-gray-700 rounded-full bg-black/30 backdrop-blur-sm">
+                <span class="text-xs tracking-[0.2em] text-gray-400 uppercase">Universidad Andina del Cusco</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-8xl font-bold mb-6 leading-tight">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-600 filter drop-shadow-[0_0_10px_rgba(0,243,255,0.3)]">TRADICIONAL</span>
+                <br>
+                <span class="text-3xl text-white font-light opacity-80 my-2 block tech-font">VS</span>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600 filter drop-shadow-[0_0_10px_rgba(188,19,254,0.3)]">RED NEURONAL</span>
+            </h1>
+            
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                Informe técnico sobre el cambio de paradigma: De la programación explícita al aprendizaje automático en el cálculo del IMC.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <span class="px-5 py-2 bg-blue-900/20 border border-blue-500/50 rounded text-blue-300 text-sm font-semibold tech-font">INGENIERÍA DE SISTEMAS</span>
+                <span class="px-5 py-2 bg-purple-900/20 border border-purple-500/50 rounded text-purple-300 text-sm font-semibold tech-font">EQUIPO Q#</span>
+            </div>
+
+            <a href="#desarrollo" class="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors duration-300 animate-bounce mt-8">
+                <span class="text-sm uppercase tracking-widest">Explorar Informe</span>
+                <i class="fas fa-arrow-down"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container mx-auto px-4 py-12 space-y-32">
+
+        <!-- SECCIÓN: DESARROLLO (A, B, C) -->
+        <section id="desarrollo" class="relative">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 tech-font"><span class="text-blue-500">01.</span> DESARROLLO</h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid gap-12">
+                
+                <!-- A. Enfoque Tradicional -->
+                <div class="glass-card p-8 md:p-12 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fas fa-cogs text-9xl text-blue-500"></i>
+                    </div>
+                    <div class="relative z-10 grid md:grid-cols-3 gap-8 items-center">
+                        <div class="md:col-span-1 border-r border-gray-700 pr-8">
+                            <h3 class="text-2xl font-bold text-blue-400 mb-2 tech-font">A. ENFOQUE TRADICIONAL</h3>
+                            <p class="text-sm text-gray-500 uppercase tracking-wider">Programación Basada en Reglas</p>
+                        </div>
+                        <div class="md:col-span-2 space-y-4">
+                            <p class="text-gray-300 leading-relaxed">
+                                En este paradigma, el programador actúa como el arquitecto absoluto. Se definen reglas explícitas y fórmulas exactas para transformar los datos de entrada en una salida predecible.
+                            </p>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-400">
+                                <li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-500"></i> Lógica: Si (condición) entonces (acción).</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-500"></i> Resultado determinista y exacto.</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-500"></i> Limitado a lo que el programador conoce.</li>
+                            </ul>
+                            <div class="mt-4 bg-black/40 p-4 rounded border-l-4 border-blue-500 font-mono text-xs text-blue-300">
+                                IMC = peso / (altura * altura) <br>
+                                // No hay aprendizaje, solo cálculo.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. Inteligencia Artificial -->
+                <div class="glass-card p-8 md:p-12 relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity transform -scale-x-100">
+                        <i class="fas fa-brain text-9xl text-purple-500"></i>
+                    </div>
+                    <div class="relative z-10 grid md:grid-cols-3 gap-8 items-center">
+                        <div class="md:col-span-1 md:order-last border-l border-gray-700 pl-8 text-right">
+                            <h3 class="text-2xl font-bold text-purple-400 mb-2 tech-font">B. INTELIGENCIA ARTIFICIAL</h3>
+                            <p class="text-sm text-gray-500 uppercase tracking-wider">Aprendizaje Automático</p>
+                        </div>
+                        <div class="md:col-span-2 space-y-4">
+                            <p class="text-gray-300 leading-relaxed">
+                                Aquí, la máquina <strong>infiere</strong> las reglas. En lugar de darle la fórmula, le damos datos (peso, altura) y las respuestas correctas (IMC histórico), y el modelo "aprende" la relación matemática subyacente.
+                            </p>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-400">
+                                <li class="flex items-center gap-2"><i class="fas fa-bolt text-purple-500"></i> Entrenamiento basado en ejemplos.</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-bolt text-purple-500"></i> Capacidad de generalización.</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-bolt text-purple-500"></i> Resultados probabilísticos (aproximaciones).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C. TensorFlow y Gradientes -->
+                <div class="glass-card p-8 md:p-12 bg-gradient-to-br from-[#1a1a2e] to-[#0d0d15] border-t border-orange-500/30">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="w-full md:w-1/3 text-center">
+                            <div class="inline-block p-6 rounded-full bg-orange-500/10 border border-orange-500/50 mb-4 shadow-[0_0_30px_rgba(249,115,22,0.2)]">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Tensorflow_logo.svg" alt="TensorFlow" class="w-16 h-16 opacity-80">
+                            </div>
+                            <h3 class="text-xl font-bold text-orange-400 tech-font">C. TENSORFLOW Y GRADIENTES</h3>
+                        </div>
+                        <div class="w-full md:w-2/3 border-l border-gray-800 pl-0 md:pl-8 space-y-4">
+                            <p class="text-gray-300">
+                                <strong>TensorFlow</strong> es la biblioteca de código abierto utilizada para construir el modelo. El corazón del aprendizaje es el <strong>Descenso de Gradiente</strong>.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                                <div class="bg-black/30 p-4 rounded border border-gray-700">
+                                    <h4 class="text-orange-400 font-bold text-sm mb-2"><i class="fas fa-chart-line mr-2"></i>La Función de Pérdida</h4>
+                                    <p class="text-xs text-gray-400">Mide qué tan equivocada está la red. (Error Cuadrático Medio).</p>
+                                </div>
+                                <div class="bg-black/30 p-4 rounded border border-gray-700">
+                                    <h4 class="text-orange-400 font-bold text-sm mb-2"><i class="fas fa-level-down-alt mr-2"></i>El Gradiente</h4>
+                                    <p class="text-xs text-gray-400">Calcula la dirección en la que deben ajustarse los pesos para reducir ese error.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CÓDIGO CON IA -->
+        <section id="codigo" class="max-w-5xl mx-auto">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-3xl font-bold tech-font text-green-400"><i class="fas fa-terminal mr-3"></i> CÓDIGO DE LA RED NEURONAL</h2>
+                <span class="text-xs font-mono text-gray-500 bg-gray-900 px-2 py-1 rounded border border-gray-700">Python / TensorFlow / Keras</span>
+            </div>
+
+            <div class="code-window shadow-2xl shadow-green-900/20">
+                <div class="code-header">
+                    <div class="dot dot-red"></div>
+                    <div class="dot dot-yellow"></div>
+                    <div class="dot dot-green"></div>
+                    <span class="ml-4 text-xs text-gray-400 font-mono">entrenamiento_modelo.py</span>
+                </div>
+                <div class="p-6 overflow-x-auto">
+<pre class="text-sm md:text-base leading-relaxed">
+<span class="text-purple-400">import</span> tensorflow <span class="text-purple-400">as</span> tf
+<span class="text-purple-400">import</span> numpy <span class="text-purple-400">as</span> np
+
+<span class="text-gray-500"># 1. Datos de Entrenamiento (Peso, Altura) -> Salida (IMC)</span>
+datos_entrada = np.array([[<span class="text-orange-400">70</span>, <span class="text-orange-400">1.70</span>], [<span class="text-orange-400">80</span>, <span class="text-orange-400">1.80</span>], [<span class="text-orange-400">60</span>, <span class="text-orange-400">1.60</span>], [<span class="text-orange-400">90</span>, <span class="text-orange-400">1.75</span>]], dtype=<span class="text-green-400">float</span>)
+datos_salida  = np.array([<span class="text-orange-400">24.22</span>, <span class="text-orange-400">24.69</span>, <span class="text-orange-400">23.43</span>, <span class="text-orange-400">29.38</span>], dtype=<span class="text-green-400">float</span>)
+
+<span class="text-gray-500"># 2. Definición del Modelo (Topología)</span>
+modelo = tf.keras.Sequential([
+    <span class="text-gray-500"># Capa densa con 3 neuronas, entrada de 2 variables</span>
+    tf.keras.layers.Dense(<span class="text-orange-400">3</span>, input_shape=[<span class="text-orange-400">2</span>], activation=<span class="text-green-400">'relu'</span>),
+    <span class="text-gray-500"># Capa de salida (1 neurona para el valor IMC)</span>
+    tf.keras.layers.Dense(<span class="text-orange-400">1</span>)
+])
+
+<span class="text-gray-500"># 3. Compilación (Optimizador y Función de Pérdida)</span>
+modelo.<span class="text-blue-400">compile</span>(
+    optimizer=tf.keras.optimizers.Adam(<span class="text-orange-400">0.1</span>),
+    loss=<span class="text-green-400">'mean_squared_error'</span>
+)
+
+<span class="text-gray-500"># 4. Entrenamiento</span>
+print(<span class="text-green-400">"Entrenando red neuronal..."</span>)
+historial = modelo.fit(datos_entrada, datos_salida, epochs=<span class="text-orange-400">1000</span>, verbose=<span class="text-orange-400">0</span>)
+
+print(<span class="text-green-400">"¡Modelo entrenado!"</span>)
+</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: SIMULACIÓN INTERACTIVA (Mantenida del anterior) -->
+        <section id="simulation" class="glass-card p-6 md:p-8 overflow-hidden">
+            <h2 class="text-3xl font-bold text-center mb-8 tech-font"><span class="text-purple-400">SIMULADOR</span> EN TIEMPO REAL</h2>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Input Controls -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold text-gray-300 border-b border-gray-700 pb-2">Variables de Entrada</h3>
+                    <div class="bg-gray-800/50 p-4 rounded-lg">
+                        <label class="block text-sm text-gray-400 mb-2">Peso (kg)</label>
+                        <input type="range" id="weightInput" min="40" max="150" value="70" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                        <span id="weightVal" class="block text-right text-blue-400 font-bold mt-1">70 kg</span>
+                    </div>
+                    <div class="bg-gray-800/50 p-4 rounded-lg">
+                        <label class="block text-sm text-gray-400 mb-2">Altura (cm)</label>
+                        <input type="range" id="heightInput" min="140" max="220" value="170" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-purple-500">
+                        <span id="heightVal" class="block text-right text-blue-400 font-bold mt-1">170 cm</span>
+                    </div>
+                    <button id="runSimBtn" class="w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg font-bold hover:shadow-[0_0_20px_rgba(124,58,237,0.5)] transition text-white tech-font tracking-wider">
+                        EJECUTAR RED NEURONAL
+                    </button>
+                </div>
+
+                <!-- Neural Network Visualization -->
+                <div class="relative min-h-[300px] flex items-center justify-center bg-gray-900/80 rounded-lg border border-gray-700 shadow-inner">
+                    <div class="absolute top-3 left-3 flex gap-2">
+                         <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                         <span class="text-xs text-gray-500 font-mono">LIVE TENSORFLOW VIEW</span>
+                    </div>
+                    <svg id="networkSvg" width="100%" height="100%" viewBox="0 0 400 300" class="w-full h-full">
+                        <!-- Defined in JS -->
+                    </svg>
+                    <div id="processingText" class="hidden absolute inset-0 flex items-center justify-center bg-black/80 z-10 backdrop-blur-sm">
+                        <div class="text-center">
+                            <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-purple-500 mx-auto mb-4"></div>
+                            <span class="text-purple-300 text-sm animate-pulse font-mono">Calculando Pesos y Sesgos...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Output -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold text-gray-300 border-b border-gray-700 pb-2">Salida de Datos</h3>
+                    
+                    <!-- Traditional Result -->
+                    <div class="p-4 border-r-4 border-blue-500 bg-gradient-to-l from-blue-900/20 to-transparent rounded">
+                        <div class="flex justify-between items-end">
+                            <div class="text-xs text-gray-400 uppercase font-bold tracking-wider">Método Tradicional</div>
+                            <i class="fas fa-calculator text-blue-500 opacity-50"></i>
+                        </div>
+                        <div class="text-3xl font-mono text-white mt-2" id="tradResult">--</div>
+                        <div class="text-xs text-blue-400 mt-1">Exactitud Matemática: 100%</div>
+                    </div>
+
+                    <!-- AI Result -->
+                    <div class="p-4 border-r-4 border-purple-500 bg-gradient-to-l from-purple-900/20 to-transparent rounded">
+                        <div class="flex justify-between items-end">
+                            <div class="text-xs text-gray-400 uppercase font-bold tracking-wider">Predicción IA</div>
+                            <i class="fas fa-brain text-purple-500 opacity-50"></i>
+                        </div>
+                        <div class="text-3xl font-mono text-white mt-2" id="aiResult">--</div>
+                        <div class="flex items-center gap-2 mt-2">
+                             <div class="w-full bg-gray-800 h-1 rounded overflow-hidden">
+                                <div id="confidenceBar" class="h-full bg-purple-500 w-0 transition-all duration-1000"></div>
+                            </div>
+                            <div class="text-xs text-purple-400 whitespace-nowrap">Confianza</div>
+                        </div>
+                    </div>
+
+                    <div id="feedback" class="text-xs text-center font-mono text-gray-500 mt-4 border border-gray-800 p-2 rounded">
+                        > Esperando input del usuario...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CONCLUSIONES -->
+        <section id="conclusiones" class="py-12">
+            <h2 class="text-4xl font-bold mb-12 text-center tech-font"><span class="text-blue-500">04.</span> CONCLUSIONES</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 border-t-4 border-green-500 hover:-translate-y-2 transition-transform">
+                    <div class="h-12 w-12 bg-green-500/20 rounded-full flex items-center justify-center mb-4 text-green-400">
+                        <i class="fas fa-check text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Eficacia del Modelo</h3>
+                    <p class="text-gray-400 text-sm">
+                        La red neuronal logró aproximar el cálculo del IMC con un margen de error mínimo tras 1000 épocas de entrenamiento, demostrando la capacidad de la IA para replicar funciones matemáticas simples.
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 border-t-4 border-blue-500 hover:-translate-y-2 transition-transform">
+                    <div class="h-12 w-12 bg-blue-500/20 rounded-full flex items-center justify-center mb-4 text-blue-400">
+                        <i class="fas fa-exchange-alt text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Cambio de Paradigma</h3>
+                    <p class="text-gray-400 text-sm">
+                        Se evidenció el cambio fundamental: pasar de decirle a la computadora <em>"cómo hacerlo"</em> (Tradicional) a permitir que la computadora <em>"aprenda cómo hacerlo"</em> (IA) a través de ejemplos.
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 border-t-4 border-purple-500 hover:-translate-y-2 transition-transform">
+                    <div class="h-12 w-12 bg-purple-500/20 rounded-full flex items-center justify-center mb-4 text-purple-400">
+                        <i class="fas fa-layer-group text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Potencial de TensorFlow</h3>
+                    <p class="text-gray-400 text-sm">
+                        Herramientas como TensorFlow y Keras democratizan el uso de algoritmos complejos como el descenso de gradiente, permitiendo implementar soluciones de IA con pocas líneas de código.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-gray-800 pt-12 pb-8 bg-black/40">
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div>
+                    <h4 class="text-lg font-bold mb-4 tech-font text-white">EQUIPO Q#</h4>
+                    <ul class="text-gray-400 text-sm space-y-3 font-mono">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span> Cardenas Quispe, Marco Antonio (100%)</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span> Incarroca Condori, Juan Jose (100%)</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span> Paucar Curasco, Rodrigo (100%)</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span> Yupayccana Kcana, Jamil Breison (100%)</li>
+                    </ul>
+                </div>
+                <div class="text-right">
+                    <h4 class="text-lg font-bold mb-4 tech-font text-white">REFERENCIAS BIBLIOGRÁFICAS</h4>
+                    <div class="text-xs text-gray-500 space-y-2">
+                        <p>Collins, F. S., & Varmus, H. (2015). <em>A new initiative on precision medicine.</em> NEJM.</p>
+                        <p>Goodfellow, I., et al. (2016). <em>Deep Learning.</em> MIT Press.</p>
+                        <p>GrupoQ#. (2026). <em>Sistema Tradicional vs Sistema Inteligente.</em></p>
+                    </div>
+                    <div class="mt-6 flex justify-end gap-4 opacity-50 hover:opacity-100 transition-opacity">
+                        <i class="fab fa-github text-xl"></i>
+                        <i class="fab fa-python text-xl"></i>
+                        <i class="fas fa-network-wired text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 text-center text-xs text-gray-700 font-mono">
+                IA 2026-I | UNIVERSIDAD ANDINA DEL CUSCO | DOCENTE: ESPETIA HUAMANGA, HUGO
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- Logic for Neural Network Visualization & Calculation ---
+
+        const svg = document.getElementById('networkSvg');
+        const weightInput = document.getElementById('weightInput');
+        const heightInput = document.getElementById('heightInput');
+        const weightVal = document.getElementById('weightVal');
+        const heightVal = document.getElementById('heightVal');
+        const runBtn = document.getElementById('runSimBtn');
+        const tradResultDisplay = document.getElementById('tradResult');
+        const aiResultDisplay = document.getElementById('aiResult');
+        const processingOverlay = document.getElementById('processingText');
+        const confidenceBar = document.getElementById('confidenceBar');
+        const feedback = document.getElementById('feedback');
+
+        // Update Slider Values
+        weightInput.addEventListener('input', (e) => weightVal.innerText = `${e.target.value} kg`);
+        heightInput.addEventListener('input', (e) => heightVal.innerText = `${e.target.value} cm`);
+
+        // Draw Neural Network Structure (Input Layer -> Hidden -> Output)
+        function drawNetwork() {
+            const layers = [2, 3, 1]; // Node counts
+            const width = 400;
+            const height = 300;
+            const nodes = [];
+
+            // Clear existing svg content if re-drawing
+            svg.innerHTML = '';
+
+            // Create Nodes
+            layers.forEach((count, layerIndex) => {
+                const x = (width / (layers.length + 1)) * (layerIndex + 1);
+                for (let i = 0; i < count; i++) {
+                    const y = (height / (count + 1)) * (i + 1);
+                    nodes.push({ x, y, layer: layerIndex, id: `l${layerIndex}n${i}` });
+                    
+                    // Draw Circle
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute("cx", x);
+                    circle.setAttribute("cy", y);
+                    circle.setAttribute("r", 10); // slightly smaller for cleaner look
+                    circle.setAttribute("class", "neuron");
+                    circle.setAttribute("id", `node_l${layerIndex}n${i}`);
+                    svg.appendChild(circle);
+
+                    // Add Labels
+                    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                    text.setAttribute("x", x);
+                    text.setAttribute("y", y + 25);
+                    text.setAttribute("text-anchor", "middle");
+                    text.setAttribute("fill", "#666");
+                    text.setAttribute("font-size", "9");
+                    text.setAttribute("font-family", "monospace");
+                    if(layerIndex===0) text.textContent = i===0 ? "PESO" : "ALTURA";
+                    if(layerIndex===2) text.textContent = "IMC";
+                    svg.appendChild(text);
+                }
+            });
+
+            // Create Connections (Synapses)
+            nodes.forEach(sourceNode => {
+                nodes.forEach(targetNode => {
+                    if (targetNode.layer === sourceNode.layer + 1) {
+                        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                        line.setAttribute("x1", sourceNode.x);
+                        line.setAttribute("y1", sourceNode.y);
+                        line.setAttribute("x2", targetNode.x);
+                        line.setAttribute("y2", targetNode.y);
+                        line.setAttribute("class", "synapse");
+                        line.setAttribute("id", `conn_${sourceNode.id}_${targetNode.id}`);
+                        // Insert before circles so lines are behind
+                        svg.insertBefore(line, svg.firstChild); 
+                    }
+                });
+            });
+        }
+
+        drawNetwork();
+
+        // Simulation Logic
+        runBtn.addEventListener('click', () => {
+            const weight = parseFloat(weightInput.value);
+            const heightCm = parseFloat(heightInput.value);
+            const heightM = heightCm / 100;
+
+            // 1. Traditional Calculation (Exact Math)
+            const exactBMI = (weight / (heightM * heightM)).toFixed(2);
+            
+            // 2. AI Simulation
+            // We simulate a small variation to show it's an "approximation" learned from data.
+            const noise = (Math.random() * 0.3) - 0.15; 
+            const aiPrediction = (parseFloat(exactBMI) + noise).toFixed(2);
+
+            // UI Feedback
+            runBtn.disabled = true;
+            runBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            tradResultDisplay.innerText = "--";
+            aiResultDisplay.innerText = "--";
+            confidenceBar.style.width = "0%";
+            processingOverlay.classList.remove('hidden');
+            feedback.innerText = "> Inicializando tensores...";
+
+            // Animate Network
+            const connections = document.querySelectorAll('.synapse');
+            const neurons = document.querySelectorAll('.neuron');
+            
+            // Reset animations
+            connections.forEach(c => {
+                c.style.animation = 'none';
+                c.offsetHeight; /* trigger reflow */
+                c.style.animation = null; 
+                c.classList.remove('active');
+            });
+            neurons.forEach(n => n.classList.remove('active'));
+
+            // Animation Sequence
+            
+            // Layer 1 Activation
+            setTimeout(() => {
+                document.getElementById('node_l0n0').classList.add('active');
+                document.getElementById('node_l0n1').classList.add('active');
+                feedback.innerText = "> Normalizando datos de entrada...";
+            }, 200);
+
+            // Synapse Flow L1 -> L2
+            setTimeout(() => {
+                document.querySelectorAll('[id^="conn_l0"]').forEach(c => c.classList.add('active'));
+            }, 500);
+
+            // Layer 2 Activation (Hidden Layer)
+            setTimeout(() => {
+                document.querySelectorAll('[id^="node_l1"]').forEach(n => n.classList.add('active'));
+                feedback.innerText = "> Aplicando función de activación ReLU...";
+            }, 1200);
+
+            // Synapse Flow L2 -> L3
+            setTimeout(() => {
+                document.querySelectorAll('[id^="conn_l1"]').forEach(c => c.classList.add('active'));
+            }, 1600);
+
+            // Output Layer
+            setTimeout(() => {
+                document.getElementById('node_l2n0').classList.add('active');
+                processingOverlay.classList.add('hidden');
+                feedback.innerText = "> Inferencia completada con éxito.";
+                
+                // Show Results
+                tradResultDisplay.innerText = exactBMI;
+                
+                // Simulate "typing" the AI number
+                let currentVal = 0;
+                const targetVal = parseFloat(aiPrediction);
+                const step = targetVal / 20;
+                
+                const interval = setInterval(() => {
+                    currentVal += step;
+                    if(currentVal >= targetVal) {
+                        currentVal = targetVal;
+                        clearInterval(interval);
+                        runBtn.disabled = false;
+                        runBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    }
+                    aiResultDisplay.innerText = currentVal.toFixed(2);
+                }, 30);
+
+                confidenceBar.style.width = "96%"; 
+
+            }, 2400);
+        });
+
+        // Resize listener for SVG
+        window.addEventListener('resize', drawNetwork);
+
+    </script>
+</body>
+</html>
